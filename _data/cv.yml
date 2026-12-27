@@ -21,12 +21,12 @@ cv:
         position: Guest Faculty — Computer Science, Centre for Interdisciplinary Research in Basic Sciences
         location: New Delhi, India
         start_date: 2026-08
-        end_date: Present
+        end_date: present
         #summary: "Teaching Computer Science to B.Sc. Life Science with Computer programme."
         #highlights:
 
       - company: Jamia Millia Islamia
-        position: Guesyt Faculty — Computer
+        position: Guest Faculty — Computer
         location: New Delhi, India
         start_date: 2025-08
         end_date: 2026-06

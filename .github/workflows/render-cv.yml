@@ -13,6 +13,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+
+concurrency:
+  group: render-cv
+  cancel-in-progress: false
+
 jobs:
   rendercv:
     name: RenderCV
@@ -53,7 +58,8 @@ jobs:
         run: |
           git config --global user.name "${{ github.actor }}"
           git config --global user.email "${{ github.actor }}@users.noreply.github.com"
-          git add -A
+          # Only stage generated CV output; never sweep unrelated working-tree changes.
+          git add assets/rendercv/rendercv_output/
           # The rendered PDF is committed in the site repo, so re-renders are
           # often byte-identical: only commit when something actually changed.
           git diff --cached --quiet || git commit -m "chore: render the latest CV"
