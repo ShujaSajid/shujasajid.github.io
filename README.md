@@ -26,17 +26,20 @@ docker compose restart
 - About page and profile photo: `_pages/about.md`, `assets/img/prof_pic.jpg`
 - CV (page render and auto-generated PDF): `_data/cv.yml`, design in `assets/rendercv/`
 - Publications: `_bibliography/papers.bib`
-- Projects: `_projects/`
 - GitHub repositories page: `_data/repositories.yml`
 - Social links: `_data/socials.yml`
 - Site settings (name, URL, feature flags): `_config.yml`
 
-## Deployment
+## Deployment and CI
 
-A push to `main` triggers two workflows:
+On a push to `main`:
 
-- **Deploy site** — builds the Jekyll site and publishes it to the `gh-pages` branch, served at <https://shujasajid.github.io>.
-- **Render a CV** — regenerates the CV PDF from `_data/cv.yml` into `assets/rendercv/rendercv_output/` and commits it back.
+- **Deploy site** (`.github/workflows/deploy.yml`) — builds the Jekyll site, purges unused CSS, and publishes `_site` to the `gh-pages` branch, served at <https://shujasajid.github.io>.
+- **Check for broken links on site** — runs after a successful deploy and checks local links in the deployed `gh-pages` output.
+- **Render a CV** — runs when `_data/cv.yml` or `assets/rendercv/` changes, regenerating the PDF in `assets/rendercv/rendercv_output/` and committing it back.
+- **Prettier code formatter**, **Upgrade contract checks**, and **CodeQL Advanced** — formatting, config/upgrade contract, and security checks.
+
+Manual-only workflows: **Axe accessibility testing** (checks the deployed `gh-pages` site) and **Lighthouse Badger** (requires the `LIGHTHOUSE_BADGER_TOKEN` secret).
 
 ## Notes
 
