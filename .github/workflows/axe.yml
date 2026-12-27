@@ -29,9 +29,12 @@ jobs:
         with:
           chrome-version: ${{ env.CHROMIUM_VERSION }}
       - name: Install chromedriver and axe 🚗
+        env:
+          npm_config_prefix: ${{ runner.temp }}/npm-global
         run: |
           npm install -g chromedriver@$CHROMIUM_VERSION @axe-core/cli http-server
+          echo "$RUNNER_TEMP/npm-global/bin" >> $GITHUB_PATH
       - name: Run axe 🪓
         run: |
           http-server _site/ &
-          axe --chromedriver-path $(npm root -g)/chromedriver/bin/chromedriver "http://localhost:8080/${{ github.event.inputs.url }}" --load-delay=1500 --exit
+          axe --chromedriver-path "$RUNNER_TEMP/npm-global/lib/node_modules/chromedriver/bin/chromedriver" "http://localhost:8080/${{ github.event.inputs.url }}" --load-delay=1500 --exit
