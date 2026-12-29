@@ -44,7 +44,7 @@ Manual-only workflows: **Axe accessibility testing** (checks the deployed `gh-pa
 
 ## Notes
 
-- The navbar menu centering is a small site-owned style override (`assets/css/main.scss` + `_sass/_navbar-center.scss`), tracked in `.al-folio-overrides.yml`. See `docs/ARCHITECTURE.md` and `docs/CUSTOMIZE.md` for the override workflow.
+- The navbar menu centering is an intentional site-owned style override ([`assets/css/main.scss`](assets/css/main.scss) + [`_sass/_navbar-center.scss`](_sass/_navbar-center.scss)), tracked in `.al-folio-overrides.yml`. Because `npm run lint:style-contract` enforces the upstream thin-starter rule against `_sass/`, it is expected to report that override on this personal site.
 - Upstream template docs live in `docs/` and are excluded from the built site.
 
 ## Credits
