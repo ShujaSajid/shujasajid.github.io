@@ -232,6 +232,7 @@ include: ["_pages"]
 exclude:
   - AGENTS.md
   - al-folio-upgrade-report.md
+  - assets/jupyter/
   - bin/
   - CLAUDE.md
   - Dockerfile
