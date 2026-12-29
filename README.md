@@ -34,10 +34,11 @@ docker compose restart
 
 On a push to `main`:
 
-- **Deploy site** (`.github/workflows/deploy.yml`) — builds the Jekyll site, purges unused CSS, and publishes `_site` to the `gh-pages` branch, served at <https://shujasajid.github.io>.
+- **Deploy site** (`.github/workflows/deploy.yml`) — builds the Jekyll site, purges unused CSS, and publishes `_site` to the `gh-pages` branch when site content, config, or assets change (or after **Render a CV** completes).
 - **Check for broken links on site** — runs after a successful deploy and checks local links in the deployed `gh-pages` output.
-- **Render a CV** — runs when `_data/cv.yml` or `assets/rendercv/` changes, regenerating the PDF in `assets/rendercv/rendercv_output/` and committing it back.
-- **Prettier code formatter**, **Upgrade contract checks**, and **CodeQL Advanced** — formatting, config/upgrade contract, and security checks.
+- **Render a CV** — runs when `_data/cv.yml` or `assets/rendercv/` changes, regenerating the PDF in `assets/rendercv/rendercv_output/` and committing it back before triggering a deploy.
+- **Prettier code formatter** — checks formatting on code/content changes.
+- **Upgrade contract checks** — runs when `_config.yml`, `Gemfile`, `Gemfile.lock`, or `.al-folio-overrides.yml` changes (or manually).
 
 Manual-only workflows: **Axe accessibility testing** (checks the deployed `gh-pages` site) and **Lighthouse Badger** (requires the `LIGHTHOUSE_BADGER_TOKEN` secret).
 

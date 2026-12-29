@@ -6,55 +6,54 @@ on:
       - master
       - main
     paths:
+      - "_config.yml"
+      - "_data/**"
+      - "_pages/**"
+      - "_posts/**"
+      - "_projects/**"
+      - "_news/**"
+      - "_teachings/**"
+      - "_books/**"
+      - "_bibliography/**"
+      - "_sass/**"
       - "assets/**"
-      - "**.bib"
-      - "**.html"
-      - "**.js"
-      - "**.liquid"
-      - "**/*.md"
-      - "**.yml"
+      - "purgecss.config.js"
       - "Gemfile"
       - "Gemfile.lock"
-      - "!.github/workflows/axe.yml"
-      - "!.github/workflows/broken-links.yml"
-      - "!.github/workflows/deploy-docker-tag.yml"
-      - "!.github/workflows/deploy-image.yml"
-      - "!.github/workflows/docker-slim.yml"
-      - "!.github/workflows/lighthouse-badger.yml"
-      - "!.github/workflows/prettier.yml"
-      - "!lighthouse_results/**"
-      - "!docs/CONTRIBUTING.md"
-      - "!docs/CUSTOMIZE.md"
-      - "!docs/FAQ.md"
-      - "!docs/INSTALL.md"
-      - "!README.md"
+      - "package.json"
+      - "package-lock.json"
+      - "robots.txt"
+      - ".github/workflows/deploy.yml"
+      - "!_data/cv.yml"
+      - "!assets/rendercv/design.yaml"
+      - "!assets/rendercv/locale.yaml"
+      - "!assets/rendercv/settings.yaml"
   pull_request:
     branches:
       - master
       - main
     paths:
+      - "_config.yml"
+      - "_data/**"
+      - "_pages/**"
+      - "_posts/**"
+      - "_projects/**"
+      - "_news/**"
+      - "_teachings/**"
+      - "_books/**"
+      - "_bibliography/**"
+      - "_sass/**"
       - "assets/**"
-      - "**.bib"
-      - "**.html"
-      - "**.js"
-      - "**.liquid"
-      - "**/*.md"
-      - "**.yml"
+      - "purgecss.config.js"
       - "Gemfile"
       - "Gemfile.lock"
-      - "!.github/workflows/axe.yml"
-      - "!.github/workflows/broken-links.yml"
-      - "!.github/workflows/deploy-docker-tag.yml"
-      - "!.github/workflows/deploy-image.yml"
-      - "!.github/workflows/docker-slim.yml"
-      - "!.github/workflows/lighthouse-badger.yml"
-      - "!.github/workflows/prettier.yml"
-      - "!lighthouse_results/**"
-      - "!docs/CONTRIBUTING.md"
-      - "!docs/CUSTOMIZE.md"
-      - "!docs/FAQ.md"
-      - "!docs/INSTALL.md"
-      - "!README.md"
+      - "package.json"
+      - "package-lock.json"
+      - "robots.txt"
+      - ".github/workflows/deploy.yml"
+  workflow_run:
+    workflows: ["Render a CV"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -66,6 +65,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     # available images: https://github.com/actions/runner-images#available-images
     runs-on: ubuntu-latest
     steps:
@@ -76,11 +76,6 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
-      - name: Setup Python 🐍
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: "pip" # caching pip dependencies
       - name: Setup Node 🧰
         uses: actions/setup-node@v4
         with:
@@ -90,8 +85,7 @@ jobs:
         run: npm ci
       - name: Install and Build 🔧
         run: |
-          sudo apt-get update && sudo apt-get install -y imagemagick
-          pip3 install --upgrade nbconvert
+          command -v convert >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y imagemagick)
           export JEKYLL_ENV=production
           bundle exec jekyll build
       - name: Purge unused CSS 🧹
